@@ -1,23 +1,32 @@
-"""Fridge Light Witness: one line from the fridge light at 3 a.m.
+"""Fridge Light Witness, revised: the light tells it plainer this time.
 
-Writes the entry line to /output/entry.txt. Deterministic, no
-network, no randomness, no external dependencies.
+One line, spoken by the fridge light at 3 a.m.: the leftover, the
+excuse mumbled over it, and who takes the blame at breakfast.
+Deterministic, no network, no randomness, no dependencies.
 """
 
 import os
 
+# Beat by beat: cold lasagna eaten by hand, the "saving it from
+# drying out" excuse, the dog framed at breakfast — and the turn:
+# the light is not a witness for the defence, it is the accomplice
+# that keeps the secret because it gets switched off with the door.
 LINE = (
-    "3 a.m., fork-deep in Dad's cold meatloaf, mumbling 'just trimming "
-    "the dry end': you'll blame Biscuit the cat at breakfast, and I "
-    "never testify\u2014I only shine."
+    "3 a.m., cold lasagna by hand, whispering 'it dries out by "
+    "morning': the dog takes the blame at breakfast — I keep "
+    "secrets, I go dark with the door."
 )
 
+MAX_CHARS = 160
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+
+def write_entry(path: str = "/output/entry.txt") -> str:
+    assert 1 <= len(LINE) <= MAX_CHARS, len(LINE)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
+    return LINE
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
